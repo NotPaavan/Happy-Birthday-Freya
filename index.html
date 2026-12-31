@@ -9,16 +9,23 @@
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <style>
     html {
-      min-height: 100%;
       margin: 0;
       padding: 0;
+      background-color: #11001C;
     }
 
-    /* A smooth fade that runs from the floor of the page up to the sky at its
-       top: dusk pink through to almost-black. Each colour sits at the point
-       where its band used to start. It sits on the root element, so it covers
-       the whole window down to its bottom edge, not just the body. */
-    html {
+    body {
+      margin: 0;
+      padding: 0;
+      background: transparent;
+    }
+
+    /* First screen: the smooth dusk fade, floor to sky, with the skyline
+       standing at its foot. The fade scrolls with the panel. */
+    .dusk {
+      position: relative;
+      height: 100vh;
+      height: 100svh;
       background-color: #D18F86;
       background-image: linear-gradient(
         to top,
@@ -31,21 +38,13 @@
       );
       background-repeat: no-repeat;
       background-size: 100% 100%;
-      background-attachment: fixed;
     }
 
-    body {
-      min-height: 100vh;
-      min-height: 100dvh;
-      margin: 0;
-      padding: 0;
-      background: transparent;
-    }
     /* The supplied skyline artwork, cleaned to pure black, along the bottom
        edge. The tile repeats sideways, so it spans the full width on any
        screen: narrow windows show its left towers, wider ones repeat it. */
     .skyline {
-      position: fixed;
+      position: absolute;
       left: 0;
       right: 0;
       bottom: 0;
@@ -56,9 +55,22 @@
       background-size: auto 100%;
       pointer-events: none;
     }
+
+    /* The black page under the skyline. Its black top runs straight out of
+       the skyline's base, so the city looks like the top edge of this page,
+       which then fades down into #11001C. */
+    .night {
+      min-height: 100vh;
+      min-height: 100svh;
+      background-color: #000;
+      background-image: linear-gradient(to bottom, #000 0%, #11001C 100%);
+    }
   </style>
 </head>
 <body>
-  <div class="skyline" aria-hidden="true"></div>
+  <section class="dusk">
+    <div class="skyline" aria-hidden="true"></div>
+  </section>
+  <section class="night"></section>
 </body>
 </html>
