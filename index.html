@@ -71,12 +71,18 @@
       user-select: none;
     }
 
-    /* Each line is half as wide as the gold lettering: the lettering is 1100 by
-       606 at 21vh tall, so half its width is 21vh * 1100 / 606 / 2. */
+    /* Each line is smaller than the gold lettering: the lettering is 1100 by
+       606 at 21vh tall, so half its width is 21vh * 1100 / 606 / 2. "Memory
+       lane" is a quarter wider than "A trip down", still well under the
+       lettering's own width. */
     .taglines img {
       display: block;
       width: calc(21vh * 1100 / 606 / 2);
       height: auto;
+    }
+
+    .taglines img + img {
+      width: calc(21vh * 1100 / 606 / 2 * 1.25);
     }
 
     /* The supplied skyline artwork, cleaned to pure black, along the bottom
