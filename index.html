@@ -112,15 +112,18 @@
       background-image: linear-gradient(to bottom, #000 0%, #11001C 100%);
     }
 
-    /* A white dashed thread that hangs from just under "Memory lane" and runs
-       down through the skyline and the black page to the very bottom of the
-       page. Its start is the taglines' top plus the height of both lines (each
-       keeps its own aspect ratio) and the gap between them, then a small
-       space under the text. */
+    /* A white dashed trail that hangs from just under "Memory lane" and winds
+       left and right like a treasure map path, down through the skyline and the
+       black page to the very bottom of the page. A small script at the foot of
+       the page draws the wavy path to fit the real page size, so the bends and
+       the dashes keep the same size on any screen. Its start is the taglines'
+       top plus the height of both lines (each keeps its own aspect ratio) and
+       the gap between them, then a small space under the text. */
     .thread {
       position: absolute;
       z-index: 1;
-      left: 50%;
+      left: 0;
+      right: 0;
       top: calc(
         clamp(18px, 4vh, 64px) + 21vh + 2.2vh
         + 21vh * 1100 / 606 / 2 * 49 / 313
@@ -129,11 +132,15 @@
         + 1.8vh
       );
       bottom: 0;
-      width: 2px;
-      margin-left: -1px;
-      background-image: repeating-linear-gradient(to bottom, #fff 0 12px, transparent 12px 24px);
-      filter: drop-shadow(0 0 1px rgba(0, 0, 0, 0.5));
+      overflow: hidden;
       pointer-events: none;
+    }
+
+    .thread svg {
+      display: block;
+      width: 100%;
+      height: 100%;
+      filter: drop-shadow(0 0 1px rgba(0, 0, 0, 0.5));
     }
   </style>
 </head>
@@ -147,6 +154,54 @@
     <div class="skyline" aria-hidden="true"></div>
   </section>
   <section class="night"></section>
-  <div class="thread" aria-hidden="true"></div>
+  <div class="thread" aria-hidden="true">
+    <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="12 12">
+      <path d=""/>
+    </svg>
+  </div>
+  <script>
+    /* Draws the wavy dashed trail to fit the thread box: a smooth sine-shaped
+       line that starts under the centre of "Memory lane", swings left and
+       right, and ends at the bottom of the page. */
+    (function () {
+      var box = document.querySelector('.thread');
+      var svg = box.querySelector('svg');
+      var path = svg.querySelector('path');
+
+      function draw() {
+        var w = box.clientWidth;
+        var h = box.clientHeight;
+        if (!w || !h) return;
+
+        var cx = w / 2;
+        var amp = Math.min(Math.max(w * 0.1, 34), 120);       /* how far it swings left and right, in px */
+        var period = Math.min(Math.max(w * 0.95, 300), 680);  /* height of one full left-right wave, in px */
+        var k = 2 * Math.PI / period;
+        var steps = Math.max(8, Math.round(h / (period / 8)));
+        var dy = h / steps;
+        var pts = [];
+        for (var i = 0; i <= steps; i++) {
+          var y = i * dy;
+          pts.push({ x: cx + amp * Math.sin(k * y), y: y, tx: amp * k * Math.cos(k * y), ty: 1 });
+        }
+
+        var d = 'M ' + pts[0].x.toFixed(1) + ' ' + pts[0].y.toFixed(1);
+        var t = dy / 3;
+        for (var j = 0; j < steps; j++) {
+          var a = pts[j];
+          var b = pts[j + 1];
+          d += ' C ' + (a.x + a.tx * t).toFixed(1) + ' ' + (a.y + a.ty * t).toFixed(1)
+             + ' ' + (b.x - b.tx * t).toFixed(1) + ' ' + (b.y - b.ty * t).toFixed(1)
+             + ' ' + b.x.toFixed(1) + ' ' + b.y.toFixed(1);
+        }
+
+        svg.setAttribute('viewBox', '0 0 ' + w + ' ' + h);
+        path.setAttribute('d', d);
+      }
+
+      draw();
+      window.addEventListener('resize', draw);
+    })();
+  </script>
 </body>
 </html>
