@@ -15,6 +15,7 @@
     }
 
     body {
+      position: relative;
       margin: 0;
       padding: 0;
       background: transparent;
@@ -110,6 +111,30 @@
       background-color: #000;
       background-image: linear-gradient(to bottom, #000 0%, #11001C 100%);
     }
+
+    /* A white dashed thread that hangs from just under "Memory lane" and runs
+       down through the skyline and the black page to the very bottom of the
+       page. Its start is the taglines' top plus the height of both lines (each
+       keeps its own aspect ratio) and the gap between them, then a small
+       space under the text. */
+    .thread {
+      position: absolute;
+      z-index: 1;
+      left: 50%;
+      top: calc(
+        clamp(18px, 4vh, 64px) + 21vh + 2.2vh
+        + 21vh * 1100 / 606 / 2 * 49 / 313
+        + 1.2vh
+        + 21vh * 1100 / 606 / 2 * 1.25 * 48 / 335
+        + 1.8vh
+      );
+      bottom: 0;
+      width: 2px;
+      margin-left: -1px;
+      background-image: repeating-linear-gradient(to bottom, #fff 0 12px, transparent 12px 24px);
+      filter: drop-shadow(0 0 1px rgba(0, 0, 0, 0.5));
+      pointer-events: none;
+    }
   </style>
 </head>
 <body>
@@ -122,5 +147,6 @@
     <div class="skyline" aria-hidden="true"></div>
   </section>
   <section class="night"></section>
+  <div class="thread" aria-hidden="true"></div>
 </body>
 </html>
