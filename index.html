@@ -181,11 +181,12 @@
       display: block;
     }
 
+    /* The month keeps normal letter spacing and is centred under the line. */
     .thread .label .month {
       margin-top: 0.3em;
-      margin-right: -0.24em;
       font-size: 0.62em;
-      letter-spacing: 0.24em;
+      letter-spacing: normal;
+      text-align: center;
       text-transform: uppercase;
       color: #F0B93A;
     }
@@ -257,9 +258,9 @@
         var vh = window.innerHeight / 100;
         var size = Math.min(vh * 13, w * 0.22);
         var gap = Math.min(Math.max(vh * 1.4, 8), 16);
-        var globeGap = gap * 2.5;   /* a clear space between the line and the globe */
+        var sideGap = gap * 3.5;   /* open space between the line and each side piece */
         globe.style.width = size.toFixed(0) + 'px';
-        globe.style.left = (cx + amp + 1 + globeGap).toFixed(1) + 'px';
+        globe.style.left = (cx + amp + 1 + sideGap).toFixed(1) + 'px';
         globe.style.top = (period / 4).toFixed(1) + 'px';
 
         /* The words go on the left of that same bend, right-aligned with a
@@ -270,13 +271,13 @@
         for (var pass = 0; pass < 4; pass++) {
           var lw = label.offsetWidth;
           var half = label.offsetHeight / 2;
-          var safeRight = cx + amp * Math.cos(k * Math.min(half, period / 4)) - gap - 1;
+          var safeRight = cx + amp * Math.cos(k * Math.min(half, period / 4)) - sideGap - 1;
           var room = safeRight - Math.max(vh * 2, 14);
           if (lw <= room || lw === 0) break;
           fs *= room / lw;
           label.style.fontSize = fs.toFixed(2) + 'px';
         }
-        var rightEdge = cx + amp * Math.cos(k * Math.min(label.offsetHeight / 2, period / 4)) - gap - 1;
+        var rightEdge = cx + amp * Math.cos(k * Math.min(label.offsetHeight / 2, period / 4)) - sideGap - 1;
         label.style.right = (w - rightEdge).toFixed(1) + 'px';
         label.style.top = (period / 4).toFixed(1) + 'px';
       }
