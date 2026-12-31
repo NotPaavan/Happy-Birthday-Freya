@@ -41,14 +41,14 @@
     }
 
     /* Gold foil lettering at the top of the first screen, centred like the
-       birthday lettering on the scrapbook card: sized from the window's
-       height, kept inside narrow screens by its width, and scrolling away
-       with this screen. */
+       birthday lettering on the scrapbook card: three quarters of its first
+       size, sized from the window's height alone, and scrolling away with
+       this screen. */
     .newyear {
       position: absolute;
       top: clamp(18px, 4vh, 64px);
       left: 50%;
-      height: min(14vh, 23vw);
+      height: 21vh;
       width: auto;
       transform: translateX(-50%);
       display: block;
