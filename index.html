@@ -142,6 +142,16 @@
       height: 100%;
       filter: drop-shadow(0 0 1px rgba(0, 0, 0, 0.5));
     }
+
+    /* The little globe sits just to the right of the trail's first bend. The
+       script below sets its size and place to match the drawn curve. */
+    .thread .globe {
+      position: absolute;
+      display: block;
+      height: auto;
+      transform: translateY(-50%);
+      filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.35));
+    }
   </style>
 </head>
 <body>
@@ -158,6 +168,7 @@
     <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="12 12">
       <path d=""/>
     </svg>
+    <img class="globe" src="assets/globe.webp" alt="">
   </div>
   <script>
     /* Draws the wavy dashed trail to fit the thread box: a smooth sine-shaped
@@ -167,6 +178,7 @@
       var box = document.querySelector('.thread');
       var svg = box.querySelector('svg');
       var path = svg.querySelector('path');
+      var globe = box.querySelector('.globe');
 
       function draw() {
         var w = box.clientWidth;
@@ -197,6 +209,15 @@
 
         svg.setAttribute('viewBox', '0 0 ' + w + ' ' + h);
         path.setAttribute('d', d);
+
+        /* The globe goes just to the right of the first bend, which sits a
+           quarter of a wave down and swings out to the right by amp. */
+        var vh = window.innerHeight / 100;
+        var size = Math.min(vh * 13, w * 0.22);
+        var gap = Math.min(Math.max(vh * 1.4, 8), 16);
+        globe.style.width = size.toFixed(0) + 'px';
+        globe.style.left = (cx + amp + 1 + gap).toFixed(1) + 'px';
+        globe.style.top = (period / 4).toFixed(1) + 'px';
       }
 
       draw();
