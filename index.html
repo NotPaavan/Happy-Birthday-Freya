@@ -15,18 +15,19 @@
       padding: 0;
     }
 
-    /* Bands that run from the floor of the page up to the sky at its top:
-       dusk pink through to almost-black. */
+    /* A smooth fade that runs from the floor of the page up to the sky at its
+       top: dusk pink through to almost-black. Each colour sits at the point
+       where its band used to start. */
     body {
       background-color: #D18F86;
       background-image: linear-gradient(
         to top,
-        #D18F86 0 10%,
-        #EFB7BA 10% 20%,
-        #B580A4 20% 30%,
-        #805A90 30% 50%,
-        #232151 50% 90%,
-        #040414 90% 100%
+        #D18F86 0%,
+        #EFB7BA 10%,
+        #B580A4 20%,
+        #805A90 30%,
+        #232151 50%,
+        #040414 90%
       );
       background-repeat: no-repeat;
       background-size: 100% 100%;
