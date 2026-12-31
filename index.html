@@ -40,6 +40,22 @@
       background-size: 100% 100%;
     }
 
+    /* Gold foil lettering at the top of the first screen, centred like the
+       birthday lettering on the scrapbook card: sized from the window's
+       height, kept inside narrow screens by its width, and scrolling away
+       with this screen. */
+    .newyear {
+      position: absolute;
+      top: clamp(18px, 4vh, 64px);
+      left: 50%;
+      height: min(28vh, 46vw);
+      width: auto;
+      transform: translateX(-50%);
+      display: block;
+      pointer-events: none;
+      user-select: none;
+    }
+
     /* The supplied skyline artwork, cleaned to pure black, along the bottom
        edge. The tile repeats sideways, so it spans the full width on any
        screen: narrow windows show its left towers, wider ones repeat it. */
@@ -69,6 +85,7 @@
 </head>
 <body>
   <section class="dusk">
+    <img class="newyear" src="assets/newyear.webp" alt="Gold foil balloons spelling out Happy New Year 2027">
     <div class="skyline" aria-hidden="true"></div>
   </section>
   <section class="night"></section>
