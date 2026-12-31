@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Happy Birthday Freya!</title>
+  <title>Happy New Year!</title>
   <link rel="icon" href="favicon.ico" sizes="48x48">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -161,6 +161,18 @@
       filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.35));
     }
 
+    /* The quince photo sits just to the left of the trail's fourth bend (the
+       first bend that swings left), framed by a white border like a print. */
+    .thread .quince {
+      position: absolute;
+      display: block;
+      height: auto;
+      box-sizing: border-box;
+      border: 6px solid #fff;
+      transform: translateY(-50%);
+      filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.45));
+    }
+
     /* Words on the left of those same bends, right-aligned toward the curve:
        "talking across the world" with the month in capitals beneath it, and
        "the day we got together" with its date in capitals beneath it, all in
@@ -193,6 +205,11 @@
       text-transform: uppercase;
       color: #F0B93A;
     }
+
+    /* Words to the right of a bend that swings left start at the curve side. */
+    .thread .label.label-quince {
+      text-align: left;
+    }
   </style>
 </head>
 <body>
@@ -219,6 +236,11 @@
       <span class="line">the day we got together</span>
       <span class="month">February 11th</span>
     </div>
+    <img class="quince" src="assets/quince.jpg" alt="">
+    <div class="label label-quince">
+      <span class="line">clara's quince</span>
+      <span class="month">February 21st</span>
+    </div>
   </div>
   <script>
     /* Draws the wavy dashed trail to fit the thread box: a smooth sine-shaped
@@ -232,6 +254,8 @@
       var lily = box.querySelector('.lily');
       var label = box.querySelector('.label');
       var labelFeb = box.querySelector('.label-feb');
+      var quince = box.querySelector('.quince');
+      var labelQuince = box.querySelector('.label-quince');
 
       function draw() {
         var w = box.clientWidth;
@@ -263,30 +287,35 @@
         svg.setAttribute('viewBox', '0 0 ' + w + ' ' + h);
         path.setAttribute('d', d);
 
-        /* Side pieces sit at bends that swing out to the right: the first
-           bend, a quarter of a wave down, and the third bend, one and a
-           quarter waves down. The picture goes to the right of the bend and
-           the words go to the left, right-aligned toward the curve. The font
-           starts at 3.2vh and shrinks if the line would not fit between the
-           left edge of the page and the bend. */
-        function placeBend(img, words, y, size) {
-          img.style.width = size.toFixed(0) + 'px';
-          img.style.left = (cx + amp + 1 + sideGap).toFixed(1) + 'px';
-          img.style.top = y.toFixed(1) + 'px';
+        /* Side pieces sit at bends: the first bend, a quarter of a wave down,
+           and the third bend, one and a quarter waves down, swing right; the
+           fourth bend, one and three quarter waves down, swings left. At a
+           bend that swings right (dir = 1) the picture goes to the right of
+           the curve and the words go to the left, right-aligned toward it. At
+           a bend that swings left (dir = -1) the picture goes to the left of
+           the curve and the words go to the right, left-aligned toward it. The
+           font starts at 3.2vh and shrinks if the line would not fit between
+           the page edge and the bend. */
+        function placeBend(pic, words, y, size, dir) {
+          pic.style.width = size.toFixed(0) + 'px';
+          pic.style.left = (cx + dir * (amp + 1 + sideGap) - (dir < 0 ? size : 0)).toFixed(1) + 'px';
+          pic.style.top = y.toFixed(1) + 'px';
 
+          var margin = Math.max(vh * 2, 14);
           var fs = vh * 3.2;
           words.style.fontSize = fs.toFixed(2) + 'px';
           for (var pass = 0; pass < 4; pass++) {
             var lw = words.offsetWidth;
             var half = words.offsetHeight / 2;
-            var safeRight = cx + amp * Math.cos(k * Math.min(half, period / 4)) - sideGap - 1;
-            var room = safeRight - Math.max(vh * 2, 14);
+            var edge = cx + dir * (amp * Math.cos(k * Math.min(half, period / 4)) - sideGap - 1);
+            var room = dir > 0 ? edge - margin : w - margin - edge;
             if (lw <= room || lw === 0) break;
             fs *= room / lw;
             words.style.fontSize = fs.toFixed(2) + 'px';
           }
-          var rightEdge = cx + amp * Math.cos(k * Math.min(words.offsetHeight / 2, period / 4)) - sideGap - 1;
-          words.style.right = (w - rightEdge).toFixed(1) + 'px';
+          var edge = cx + dir * (amp * Math.cos(k * Math.min(words.offsetHeight / 2, period / 4)) - sideGap - 1);
+          if (dir > 0) words.style.right = (w - edge).toFixed(1) + 'px';
+          else words.style.left = edge.toFixed(1) + 'px';
           words.style.top = y.toFixed(1) + 'px';
         }
 
@@ -295,8 +324,10 @@
         var sideGap = gap * 3.5;   /* open space between the line and each side piece */
         var globeSize = Math.min(vh * 13, w * 0.22);
         var lilySize = Math.min(vh * 16, w * 0.26, w - (cx + amp + 1 + sideGap) - Math.max(vh, 8));
-        placeBend(globe, label, period / 4, globeSize);
-        placeBend(lily, labelFeb, period * 5 / 4, lilySize);
+        var quinceSize = Math.min(vh * 26, w * 0.34, cx - amp - 1 - sideGap - Math.max(vh, 8));
+        placeBend(globe, label, period / 4, globeSize, 1);
+        placeBend(lily, labelFeb, period * 5 / 4, lilySize, 1);
+        placeBend(quince, labelQuince, period * 7 / 4, quinceSize, -1);
       }
 
       draw();
