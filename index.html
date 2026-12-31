@@ -56,12 +56,12 @@
       pointer-events: none;
     }
 
-    /* The black page under the skyline. Its black top runs straight out of
-       the skyline's base, so the city looks like the top edge of this page,
-       which then fades down into #11001C. */
+    /* The black page under the skyline, three screens tall. Its black top runs
+       straight out of the skyline's base, so the city looks like the top edge
+       of this page, which then fades down into #11001C over the full span. */
     .night {
-      min-height: 100vh;
-      min-height: 100svh;
+      min-height: 300vh;
+      min-height: 300svh;
       background-color: #000;
       background-image: linear-gradient(to bottom, #000 0%, #11001C 100%);
     }
