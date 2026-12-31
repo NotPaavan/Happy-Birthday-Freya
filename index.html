@@ -149,9 +149,11 @@
       font-display: swap;
     }
 
-    /* The little globe sits just to the right of the trail's first bend. The
-       script below sets its size and place to match the drawn curve. */
-    .thread .globe {
+    /* The little globe sits just to the right of the trail's first bend, and
+       the lily just to the right of the third bend. The script below sets
+       their size and place to match the drawn curve. */
+    .thread .globe,
+    .thread .lily {
       position: absolute;
       display: block;
       height: auto;
@@ -159,10 +161,11 @@
       filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.35));
     }
 
-    /* Words on the left of that same first bend, right-aligned toward the
-       curve: "talking across the world" with the month in capitals beneath it,
-       both in the rounded upload font. The script sets the size so the line
-       always fits beside the curve. */
+    /* Words on the left of those same bends, right-aligned toward the curve:
+       "talking across the world" with the month in capitals beneath it, and
+       "the day we got together" with its date in capitals beneath it, all in
+       the rounded upload font. The script sets the size so each line always
+       fits beside the curve. */
     .thread .label {
       position: absolute;
       transform: translateY(-50%);
@@ -211,6 +214,11 @@
       <span class="line">talking across the world</span>
       <span class="month">January</span>
     </div>
+    <img class="lily" src="assets/lily.png" alt="">
+    <div class="label label-feb">
+      <span class="line">the day we got together</span>
+      <span class="month">February 11th</span>
+    </div>
   </div>
   <script>
     /* Draws the wavy dashed trail to fit the thread box: a smooth sine-shaped
@@ -221,7 +229,9 @@
       var svg = box.querySelector('svg');
       var path = svg.querySelector('path');
       var globe = box.querySelector('.globe');
+      var lily = box.querySelector('.lily');
       var label = box.querySelector('.label');
+      var labelFeb = box.querySelector('.label-feb');
 
       function draw() {
         var w = box.clientWidth;
@@ -253,33 +263,40 @@
         svg.setAttribute('viewBox', '0 0 ' + w + ' ' + h);
         path.setAttribute('d', d);
 
-        /* The globe goes just to the right of the first bend, which sits a
-           quarter of a wave down and swings out to the right by amp. */
+        /* Side pieces sit at bends that swing out to the right: the first
+           bend, a quarter of a wave down, and the third bend, one and a
+           quarter waves down. The picture goes to the right of the bend and
+           the words go to the left, right-aligned toward the curve. The font
+           starts at 3.2vh and shrinks if the line would not fit between the
+           left edge of the page and the bend. */
+        function placeBend(img, words, y, size) {
+          img.style.width = size.toFixed(0) + 'px';
+          img.style.left = (cx + amp + 1 + sideGap).toFixed(1) + 'px';
+          img.style.top = y.toFixed(1) + 'px';
+
+          var fs = vh * 3.2;
+          words.style.fontSize = fs.toFixed(2) + 'px';
+          for (var pass = 0; pass < 4; pass++) {
+            var lw = words.offsetWidth;
+            var half = words.offsetHeight / 2;
+            var safeRight = cx + amp * Math.cos(k * Math.min(half, period / 4)) - sideGap - 1;
+            var room = safeRight - Math.max(vh * 2, 14);
+            if (lw <= room || lw === 0) break;
+            fs *= room / lw;
+            words.style.fontSize = fs.toFixed(2) + 'px';
+          }
+          var rightEdge = cx + amp * Math.cos(k * Math.min(words.offsetHeight / 2, period / 4)) - sideGap - 1;
+          words.style.right = (w - rightEdge).toFixed(1) + 'px';
+          words.style.top = y.toFixed(1) + 'px';
+        }
+
         var vh = window.innerHeight / 100;
-        var size = Math.min(vh * 13, w * 0.22);
         var gap = Math.min(Math.max(vh * 1.4, 8), 16);
         var sideGap = gap * 3.5;   /* open space between the line and each side piece */
-        globe.style.width = size.toFixed(0) + 'px';
-        globe.style.left = (cx + amp + 1 + sideGap).toFixed(1) + 'px';
-        globe.style.top = (period / 4).toFixed(1) + 'px';
-
-        /* The words go on the left of that same bend, right-aligned with a
-           small gap to the curve. The font starts at 3.2vh and shrinks if the
-           line would not fit between the left edge of the page and the bend. */
-        var fs = vh * 3.2;
-        label.style.fontSize = fs.toFixed(2) + 'px';
-        for (var pass = 0; pass < 4; pass++) {
-          var lw = label.offsetWidth;
-          var half = label.offsetHeight / 2;
-          var safeRight = cx + amp * Math.cos(k * Math.min(half, period / 4)) - sideGap - 1;
-          var room = safeRight - Math.max(vh * 2, 14);
-          if (lw <= room || lw === 0) break;
-          fs *= room / lw;
-          label.style.fontSize = fs.toFixed(2) + 'px';
-        }
-        var rightEdge = cx + amp * Math.cos(k * Math.min(label.offsetHeight / 2, period / 4)) - sideGap - 1;
-        label.style.right = (w - rightEdge).toFixed(1) + 'px';
-        label.style.top = (period / 4).toFixed(1) + 'px';
+        var globeSize = Math.min(vh * 13, w * 0.22);
+        var lilySize = Math.min(vh * 16, w * 0.26, w - (cx + amp + 1 + sideGap) - Math.max(vh, 8));
+        placeBend(globe, label, period / 4, globeSize);
+        placeBend(lily, labelFeb, period * 5 / 4, lilySize);
       }
 
       draw();
