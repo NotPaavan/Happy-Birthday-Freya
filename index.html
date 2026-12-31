@@ -143,6 +143,12 @@
       filter: drop-shadow(0 0 1px rgba(0, 0, 0, 0.5));
     }
 
+    @font-face {
+      font-family: "Anonim Round";
+      src: url("assets/anonimround.ttf") format("truetype");
+      font-display: swap;
+    }
+
     /* The little globe sits just to the right of the trail's first bend. The
        script below sets its size and place to match the drawn curve. */
     .thread .globe {
@@ -151,6 +157,37 @@
       height: auto;
       transform: translateY(-50%);
       filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.35));
+    }
+
+    /* Words on the left of that same first bend, right-aligned toward the
+       curve: "talking across the world" with the month in capitals beneath it,
+       both in the rounded upload font. The script sets the size so the line
+       always fits beside the curve. */
+    .thread .label {
+      position: absolute;
+      transform: translateY(-50%);
+      text-align: right;
+      white-space: nowrap;
+      font-family: "Anonim Round", "AnonimRound", "Trebuchet MS", sans-serif;
+      font-size: min(3.2vh, 5vw);
+      line-height: 1.05;
+      color: #F6E7C1;
+      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.55);
+      pointer-events: none;
+      user-select: none;
+    }
+
+    .thread .label span {
+      display: block;
+    }
+
+    .thread .label .month {
+      margin-top: 0.3em;
+      margin-right: -0.24em;
+      font-size: 0.62em;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: #F0B93A;
     }
   </style>
 </head>
@@ -164,11 +201,15 @@
     <div class="skyline" aria-hidden="true"></div>
   </section>
   <section class="night"></section>
-  <div class="thread" aria-hidden="true">
-    <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="12 12">
+  <div class="thread">
+    <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="12 12" aria-hidden="true">
       <path d=""/>
     </svg>
     <img class="globe" src="assets/globe.webp" alt="">
+    <div class="label">
+      <span class="line">talking across the world</span>
+      <span class="month">January</span>
+    </div>
   </div>
   <script>
     /* Draws the wavy dashed trail to fit the thread box: a smooth sine-shaped
@@ -179,6 +220,7 @@
       var svg = box.querySelector('svg');
       var path = svg.querySelector('path');
       var globe = box.querySelector('.globe');
+      var label = box.querySelector('.label');
 
       function draw() {
         var w = box.clientWidth;
@@ -218,6 +260,24 @@
         globe.style.width = size.toFixed(0) + 'px';
         globe.style.left = (cx + amp + 1 + gap).toFixed(1) + 'px';
         globe.style.top = (period / 4).toFixed(1) + 'px';
+
+        /* The words go on the left of that same bend, right-aligned with a
+           small gap to the curve. The font starts at 3.2vh and shrinks if the
+           line would not fit between the left edge of the page and the bend. */
+        var fs = vh * 3.2;
+        label.style.fontSize = fs.toFixed(2) + 'px';
+        for (var pass = 0; pass < 4; pass++) {
+          var lw = label.offsetWidth;
+          var half = label.offsetHeight / 2;
+          var safeRight = cx + amp * Math.cos(k * Math.min(half, period / 4)) - gap - 1;
+          var room = safeRight - Math.max(vh * 2, 14);
+          if (lw <= room || lw === 0) break;
+          fs *= room / lw;
+          label.style.fontSize = fs.toFixed(2) + 'px';
+        }
+        var rightEdge = cx + amp * Math.cos(k * Math.min(label.offsetHeight / 2, period / 4)) - gap - 1;
+        label.style.right = (w - rightEdge).toFixed(1) + 'px';
+        label.style.top = (period / 4).toFixed(1) + 'px';
       }
 
       draw();
