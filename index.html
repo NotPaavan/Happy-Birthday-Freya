@@ -41,16 +41,16 @@
       padding: 0;
       background: transparent;
     }
-    /* A solid-black city skyline along the bottom edge. The drawing is a very
-       wide tile, so it always spans the full width: it repeats on very wide
-       windows and shows its left end on narrow ones. */
+    /* The supplied skyline artwork, cleaned to pure black, along the bottom
+       edge. The tile repeats sideways, so it spans the full width on any
+       screen: narrow windows show its left towers, wider ones repeat it. */
     .skyline {
       position: fixed;
       left: 0;
       right: 0;
       bottom: 0;
       height: clamp(150px, 32vh, 400px);
-      background-image: url("assets/skyline.svg?v=4");
+      background-image: url("assets/skyline.png?v=1");
       background-repeat: repeat-x;
       background-position: left bottom;
       background-size: auto 100%;
