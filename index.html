@@ -56,6 +56,27 @@
       user-select: none;
     }
 
+    /* Two smaller lines under the gold lettering, stacked and centred. They
+       start below the lettering's foot and follow it as it scrolls away. */
+    .taglines {
+      position: absolute;
+      top: calc(clamp(18px, 4vh, 64px) + 21vh + 2.2vh);
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1.2vh;
+      pointer-events: none;
+      user-select: none;
+    }
+
+    .taglines img {
+      display: block;
+      height: 5.8vh;
+      width: auto;
+    }
+
     /* The supplied skyline artwork, cleaned to pure black, along the bottom
        edge. The tile repeats sideways, so it spans the full width on any
        screen: narrow windows show its left towers, wider ones repeat it. */
@@ -86,6 +107,10 @@
 <body>
   <section class="dusk">
     <img class="newyear" src="assets/newyear.webp" alt="Gold foil balloons spelling out Happy New Year 2027">
+    <div class="taglines">
+      <img src="assets/trip-down.png" alt="A trip down">
+      <img src="assets/memory-lane.png" alt="Memory lane">
+    </div>
     <div class="skyline" aria-hidden="true"></div>
   </section>
   <section class="night"></section>
