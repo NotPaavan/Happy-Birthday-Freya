@@ -7,12 +7,12 @@
   font-style: normal;
   font-weight: 400;
   font-display: swap;
-  src: url("assets/typwrng.ttf") format("truetype");
+  src: url("../../shared/fonts/typwrng.ttf") format("truetype");
 }
 
 :root {
   /* The tiled fabric behind the card. */
-  --fabric: url("assets/tile-medium.jpg");
+  --fabric: url("../../shared/images/tile-medium.jpg");
 
   /* Every piece of handwriting on the site uses this. */
   --typewriter: "TypeWrong", "Courier New", Courier, monospace;

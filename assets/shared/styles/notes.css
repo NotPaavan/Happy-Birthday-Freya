@@ -6,7 +6,7 @@
   font-style: normal;
   font-weight: 400;
   font-display: swap;
-  src: url("assets/typwrng.ttf") format("truetype");
+  src: url("../fonts/typwrng.ttf") format("truetype");
 }
 
 :root {
@@ -33,7 +33,7 @@ html {
 body {
   min-height: 100%;
   background-color: #e3d4bc;
-  background-image: url("assets/tile-medium.jpg");
+  background-image: url("../images/tile-medium.jpg");
   background-repeat: repeat;
   background-position: center center;
   background-size: auto;

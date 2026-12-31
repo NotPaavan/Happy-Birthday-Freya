@@ -7,8 +7,8 @@
   <link rel="icon" href="favicon.ico" sizes="48x48">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
-  <link rel="stylesheet" href="notes.css?v=16">
-  <link rel="stylesheet" href="camera.css?v=5">
+  <link rel="stylesheet" href="assets/shared/styles/notes.css?v=16">
+  <link rel="stylesheet" href="assets/shared/styles/camera.css?v=5">
 </head>
 <body>
   <a class="back" href="index.html">Main page</a>
@@ -46,7 +46,7 @@
       var saveDownload = document.querySelector('.save-download');
       var saveClose = document.querySelector('.save-close');
 
-      /* The three empty frames inside assets/filmstrip-blank.png (450 x 1402). */
+      /* The three empty frames inside assets/photos/images/filmstrip-blank.png (450 x 1402). */
       var frames = [
         { x: 42, y: 34, w: 376, h: 384 },
         { x: 41, y: 463, w: 376, h: 384 },
@@ -118,7 +118,7 @@
         prepareStrip();
         collectBtn.disabled = false;
       };
-      blank.src = 'assets/filmstrip-blank.png';
+      blank.src = 'assets/photos/images/filmstrip-blank.png';
 
       /* The strip as a file, made before it is asked for: the share sheet has to
          open during the tap itself, not after a wait. */
