@@ -8,17 +8,17 @@
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <style>
-    html,
-    body {
-      height: 100%;
+    html {
+      min-height: 100%;
       margin: 0;
       padding: 0;
     }
 
     /* A smooth fade that runs from the floor of the page up to the sky at its
        top: dusk pink through to almost-black. Each colour sits at the point
-       where its band used to start. */
-    body {
+       where its band used to start. It sits on the root element, so it covers
+       the whole window down to its bottom edge, not just the body. */
+    html {
       background-color: #D18F86;
       background-image: linear-gradient(
         to top,
@@ -32,6 +32,14 @@
       background-repeat: no-repeat;
       background-size: 100% 100%;
       background-attachment: fixed;
+    }
+
+    body {
+      min-height: 100vh;
+      min-height: 100dvh;
+      margin: 0;
+      padding: 0;
+      background: transparent;
     }
   </style>
 </head>
