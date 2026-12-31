@@ -257,8 +257,9 @@
         var vh = window.innerHeight / 100;
         var size = Math.min(vh * 13, w * 0.22);
         var gap = Math.min(Math.max(vh * 1.4, 8), 16);
+        var globeGap = gap * 2.5;   /* a clear space between the line and the globe */
         globe.style.width = size.toFixed(0) + 'px';
-        globe.style.left = (cx + amp + 1 + gap).toFixed(1) + 'px';
+        globe.style.left = (cx + amp + 1 + globeGap).toFixed(1) + 'px';
         globe.style.top = (period / 4).toFixed(1) + 'px';
 
         /* The words go on the left of that same bend, right-aligned with a
