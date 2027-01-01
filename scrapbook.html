@@ -35,6 +35,14 @@
     <img src="assets/scrapbook/images/peek-y.png" alt="">
   </div>
 
+  <!-- A back button pinned to the window's top-left corner. It sits over the
+       fabric and the loading sheet, so it is always there. It returns to the
+       page the visitor came from inside this site; with no such history it
+       follows its link to the New Year page. -->
+  <a class="back" href="index.html" aria-label="Go back">
+    <span aria-hidden="true">&#8592;</span> back
+  </a>
+
   <main class="stage">
     <div class="card">
       <img class="birthday" src="assets/scrapbook/images/happy-birthday.png" alt="Happy birthday">
@@ -140,6 +148,21 @@
 
       /* Never leave the page behind the sheet if something fails to load. */
       window.setTimeout(lift, 8000);
+    })();
+
+    /* The back button steps back to the last page inside this site, so the
+       trail keeps its scroll position. Anywhere else it follows its link. */
+    (function () {
+      var back = document.querySelector('.back');
+      if (!back) return;
+      back.addEventListener('click', function (e) {
+        var here = window.location.origin + '/';
+        var inside = document.referrer && document.referrer.indexOf(here) === 0;
+        if (inside && window.history.length > 1) {
+          e.preventDefault();
+          window.history.back();
+        }
+      });
     })();
   </script>
 </body>

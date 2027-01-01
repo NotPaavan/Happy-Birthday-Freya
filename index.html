@@ -240,8 +240,25 @@
 
     /* Words to the right of a bend that swings left start at the curve side. */
     .thread .label.label-quince,
-    .thread .label.label-garba {
+    .thread .label.label-garba,
+    .thread .label.label-paavan {
       text-align: left;
+    }
+
+    /* FREYA'S BIRTHDAY! opens the birthday page, so it is a link: it grows a
+       little on hover like the garba photo. */
+    .thread a.label-freya {
+      pointer-events: auto;
+      cursor: pointer;
+      text-decoration: none;
+      transform-origin: 50% 50%;
+      transition: transform 0.25s ease;
+    }
+
+    .thread a.label-freya:hover,
+    .thread a.label-freya:focus-visible {
+      transform: translateY(-50%) scale(1.12);
+      outline: none;
     }
   </style>
 </head>
@@ -286,6 +303,14 @@
       <span class="line">GARBA</span>
       <span class="month">October 19th</span>
     </div>
+    <a class="label label-freya" href="scrapbook.html" aria-label="Open the happy birthday page">
+      <span class="line">FREYA'S BIRTHDAY!</span>
+      <span class="month">November 20th</span>
+    </a>
+    <div class="label label-paavan">
+      <span class="line">paavan's birthday</span>
+      <span class="month">November 30th</span>
+    </div>
   </div>
   <script>
     /* Draws the wavy dashed trail to fit the thread box: a smooth sine-shaped
@@ -305,6 +330,8 @@
       var labelHoco = box.querySelector('.label-hoco');
       var garba = box.querySelector('.garba');
       var labelGarba = box.querySelector('.label-garba');
+      var labelFreya = box.querySelector('.label-freya');
+      var labelPaavan = box.querySelector('.label-paavan');
 
       function draw() {
         var w = box.clientWidth;
@@ -312,8 +339,12 @@
         if (!w || !h) return;
 
         var cx = w / 2;
+        var vh = window.innerHeight / 100;
         var amp = Math.min(Math.max(w * 0.1, 34), 120);       /* how far it swings left and right, in px */
         var period = Math.min(Math.max(w * 0.95, 300), 680);  /* height of one full left-right wave, in px */
+        /* Keep the last bend, three and a quarter waves down, inside the page
+           even in short windows: shorten the wave a little if it would not fit. */
+        period = Math.min(period, (h - Math.max(vh * 8, 40)) * 4 / 13);
         var k = 2 * Math.PI / period;
         var steps = Math.max(8, Math.round(h / (period / 8)));
         var dy = h / steps;
@@ -344,12 +375,17 @@
            right of the curve and the words go to the left, right-aligned
            toward it. At a bend that swings left (dir = -1) the picture goes
            to the left of the curve and the words go to the right, left-aligned
-           toward it. The font starts at 3.2vh and shrinks if the line would
-           not fit between the page edge and the bend. */
+           toward it. The seventh bend, three and a quarter waves down, swings
+           right and carries words only: FREYA'S BIRTHDAY! on the left like the
+           other words, and paavan's birthday on the right where a picture
+           would go. The font starts at 3.2vh and shrinks if the line would not
+           fit between the page edge and the curve. */
         function placeBend(pic, words, y, size, dir) {
-          pic.style.width = size.toFixed(0) + 'px';
-          pic.style.left = (cx + dir * (amp + 1 + sideGap) - (dir < 0 ? size : 0)).toFixed(1) + 'px';
-          pic.style.top = y.toFixed(1) + 'px';
+          if (pic) {
+            pic.style.width = size.toFixed(0) + 'px';
+            pic.style.left = (cx + dir * (amp + 1 + sideGap) - (dir < 0 ? size : 0)).toFixed(1) + 'px';
+            pic.style.top = y.toFixed(1) + 'px';
+          }
 
           var margin = Math.max(vh * 2, 14);
           var fs = vh * 3.2;
@@ -369,7 +405,26 @@
           words.style.top = y.toFixed(1) + 'px';
         }
 
-        var vh = window.innerHeight / 100;
+        /* A word alone on the far side of a bend, the side pictures use:
+           left-aligned beside a bend that swings right. The font shrinks if
+           the line would not fit between the curve and the page edge. */
+        function placeWordRight(words, y, dir) {
+          var margin = Math.max(vh * 2, 14);
+          var fs = vh * 3.2;
+          words.style.fontSize = fs.toFixed(2) + 'px';
+          var x = cx + dir * (amp + 1 + sideGap);
+          for (var pass = 0; pass < 4; pass++) {
+            var lw = words.offsetWidth;
+            var room = dir > 0 ? w - margin - x : x - margin;
+            if (lw <= room || lw === 0) break;
+            fs *= room / lw;
+            words.style.fontSize = fs.toFixed(2) + 'px';
+          }
+          if (dir > 0) words.style.left = x.toFixed(1) + 'px';
+          else words.style.right = (w - x).toFixed(1) + 'px';
+          words.style.top = y.toFixed(1) + 'px';
+        }
+
         var gap = Math.min(Math.max(vh * 1.4, 8), 16);
         var sideGap = gap * 3.5;   /* open space between the line and each side piece */
         var globeSize = Math.min(vh * 13, w * 0.22);
@@ -382,6 +437,8 @@
         placeBend(quince, labelQuince, period * 7 / 4, quinceSize, -1);
         placeBend(hoco, labelHoco, period * 9 / 4, hocoSize, 1);
         placeBend(garba, labelGarba, period * 11 / 4, garbaSize, -1);
+        placeBend(null, labelFreya, period * 13 / 4, 0, 1);
+        placeWordRight(labelPaavan, period * 13 / 4, 1);
       }
 
       draw();

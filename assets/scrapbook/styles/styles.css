@@ -533,3 +533,48 @@ body {
     --card-height: 62vh;
   }
 }
+
+/* Back button: pinned to the window's top-left corner, above the fabric and the
+   loading sheet. A small cream pill in the site's ink and typewriter, growing a
+   little on hover like the other links. */
+.back {
+  position: fixed;
+  top: clamp(12px, 2.5vh, 28px);
+  left: clamp(12px, 2.5vw, 28px);
+  z-index: 20;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45em;
+  padding: 0.5em 0.95em 0.45em;
+  font-family: var(--typewriter);
+  font-size: clamp(0.8rem, 1.9vh, 1.05rem);
+  line-height: 1;
+  letter-spacing: 0.04em;
+  color: #81201a;
+  background-color: #f3ddb4;
+  border: 2px solid #81201a;
+  border-radius: 999px;
+  box-shadow: 0 1px 0 rgba(43, 33, 24, 0.25), 0 3px 8px rgba(43, 33, 24, 0.22);
+  text-decoration: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transform: scale(1);
+  transform-origin: 0 0;   /* grows away from the corner, so it stays on screen */
+  transition: transform 180ms ease;
+}
+
+.back:hover,
+.back:focus-visible {
+  transform: scale(var(--hover-grow));
+}
+
+.back:focus-visible {
+  outline: 3px solid #2b2118;
+  outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .back {
+    transition: none;
+  }
+}
