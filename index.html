@@ -164,7 +164,9 @@
     /* The quince photo sits just to the left of the trail's fourth bend (the
        first bend that swings left), framed by a white border like a print.
        The hoco photo sits just to the right of the fifth bend, framed the
-       same way. */
+       same way. The garba photo sits just to the left of the sixth bend in
+       the same frame; it grows a little on hover and opens the old happy
+       birthday page when clicked. */
     .thread .quince,
     .thread .hoco {
       position: absolute;
@@ -174,6 +176,33 @@
       border: 6px solid #fff;
       transform: translateY(-50%);
       filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.45));
+    }
+
+    .thread a.garba {
+      position: absolute;
+      display: block;
+      box-sizing: border-box;
+      border: 6px solid #fff;
+      transform: translateY(-50%) scale(1);
+      transform-origin: 50% 50%;
+      filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.45));
+      cursor: pointer;
+      pointer-events: auto;
+      transition: transform 0.25s ease, filter 0.25s ease;
+    }
+
+    .thread a.garba img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .thread a.garba:hover,
+    .thread a.garba:focus-visible {
+      transform: translateY(-50%) scale(1.12);
+      filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.55));
+      outline: none;
+      z-index: 2;
     }
 
     /* Words on the left of those same bends, right-aligned toward the curve:
@@ -210,7 +239,8 @@
     }
 
     /* Words to the right of a bend that swings left start at the curve side. */
-    .thread .label.label-quince {
+    .thread .label.label-quince,
+    .thread .label.label-garba {
       text-align: left;
     }
   </style>
@@ -249,6 +279,13 @@
       <span class="line">HOCO</span>
       <span class="month">October 11th</span>
     </div>
+    <a class="garba" href="scrapbook.html" aria-label="Open the happy birthday page">
+      <img src="assets/new-year/images/spin.jpg" alt="">
+    </a>
+    <div class="label label-garba">
+      <span class="line">GARBA</span>
+      <span class="month">October 19th</span>
+    </div>
   </div>
   <script>
     /* Draws the wavy dashed trail to fit the thread box: a smooth sine-shaped
@@ -266,6 +303,8 @@
       var labelQuince = box.querySelector('.label-quince');
       var hoco = box.querySelector('.hoco');
       var labelHoco = box.querySelector('.label-hoco');
+      var garba = box.querySelector('.garba');
+      var labelGarba = box.querySelector('.label-garba');
 
       function draw() {
         var w = box.clientWidth;
@@ -299,14 +338,14 @@
 
         /* Side pieces sit at bends: the first bend, a quarter of a wave down,
            and the third and fifth bends, one and a quarter and two and a
-           quarter waves down, swing right; the fourth bend, one and three
-           quarter waves down, swings left. At a bend that swings right
-           (dir = 1) the picture goes to the right of the curve and the words
-           go to the left, right-aligned toward it. At a bend that swings left
-           (dir = -1) the picture goes to the left of the curve and the words
-           go to the right, left-aligned toward it. The font starts at 3.2vh
-           and shrinks if the line would not fit between the page edge and
-           the bend. */
+           quarter waves down, swing right; the fourth and sixth bends, one
+           and three quarters and two and three quarters waves down, swing
+           left. At a bend that swings right (dir = 1) the picture goes to the
+           right of the curve and the words go to the left, right-aligned
+           toward it. At a bend that swings left (dir = -1) the picture goes
+           to the left of the curve and the words go to the right, left-aligned
+           toward it. The font starts at 3.2vh and shrinks if the line would
+           not fit between the page edge and the bend. */
         function placeBend(pic, words, y, size, dir) {
           pic.style.width = size.toFixed(0) + 'px';
           pic.style.left = (cx + dir * (amp + 1 + sideGap) - (dir < 0 ? size : 0)).toFixed(1) + 'px';
@@ -337,10 +376,12 @@
         var lilySize = Math.min(vh * 16, w * 0.26, w - (cx + amp + 1 + sideGap) - Math.max(vh, 8));
         var quinceSize = Math.min(vh * 26, w * 0.34, cx - amp - 1 - sideGap - Math.max(vh, 8));
         var hocoSize = Math.min(vh * 20, w * 0.26, w - (cx + amp + 1 + sideGap) - Math.max(vh, 8));
+        var garbaSize = Math.min(vh * 20, w * 0.26, cx - amp - 1 - sideGap - Math.max(vh, 8));
         placeBend(globe, label, period / 4, globeSize, 1);
         placeBend(lily, labelFeb, period * 5 / 4, lilySize, 1);
         placeBend(quince, labelQuince, period * 7 / 4, quinceSize, -1);
         placeBend(hoco, labelHoco, period * 9 / 4, hocoSize, 1);
+        placeBend(garba, labelGarba, period * 11 / 4, garbaSize, -1);
       }
 
       draw();
