@@ -162,8 +162,11 @@
     }
 
     /* The quince photo sits just to the left of the trail's fourth bend (the
-       first bend that swings left), framed by a white border like a print. */
-    .thread .quince {
+       first bend that swings left), framed by a white border like a print.
+       The hoco photo sits just to the right of the fifth bend, framed the
+       same way. */
+    .thread .quince,
+    .thread .hoco {
       position: absolute;
       display: block;
       height: auto;
@@ -241,6 +244,11 @@
       <span class="line">clara's quince</span>
       <span class="month">February 21st</span>
     </div>
+    <img class="hoco" src="assets/new-year/images/hoco.jpg" alt="">
+    <div class="label label-hoco">
+      <span class="line">HOCO</span>
+      <span class="month">October 11th</span>
+    </div>
   </div>
   <script>
     /* Draws the wavy dashed trail to fit the thread box: a smooth sine-shaped
@@ -256,6 +264,8 @@
       var labelFeb = box.querySelector('.label-feb');
       var quince = box.querySelector('.quince');
       var labelQuince = box.querySelector('.label-quince');
+      var hoco = box.querySelector('.hoco');
+      var labelHoco = box.querySelector('.label-hoco');
 
       function draw() {
         var w = box.clientWidth;
@@ -288,14 +298,15 @@
         path.setAttribute('d', d);
 
         /* Side pieces sit at bends: the first bend, a quarter of a wave down,
-           and the third bend, one and a quarter waves down, swing right; the
-           fourth bend, one and three quarter waves down, swings left. At a
-           bend that swings right (dir = 1) the picture goes to the right of
-           the curve and the words go to the left, right-aligned toward it. At
-           a bend that swings left (dir = -1) the picture goes to the left of
-           the curve and the words go to the right, left-aligned toward it. The
-           font starts at 3.2vh and shrinks if the line would not fit between
-           the page edge and the bend. */
+           and the third and fifth bends, one and a quarter and two and a
+           quarter waves down, swing right; the fourth bend, one and three
+           quarter waves down, swings left. At a bend that swings right
+           (dir = 1) the picture goes to the right of the curve and the words
+           go to the left, right-aligned toward it. At a bend that swings left
+           (dir = -1) the picture goes to the left of the curve and the words
+           go to the right, left-aligned toward it. The font starts at 3.2vh
+           and shrinks if the line would not fit between the page edge and
+           the bend. */
         function placeBend(pic, words, y, size, dir) {
           pic.style.width = size.toFixed(0) + 'px';
           pic.style.left = (cx + dir * (amp + 1 + sideGap) - (dir < 0 ? size : 0)).toFixed(1) + 'px';
@@ -325,9 +336,11 @@
         var globeSize = Math.min(vh * 13, w * 0.22);
         var lilySize = Math.min(vh * 16, w * 0.26, w - (cx + amp + 1 + sideGap) - Math.max(vh, 8));
         var quinceSize = Math.min(vh * 26, w * 0.34, cx - amp - 1 - sideGap - Math.max(vh, 8));
+        var hocoSize = Math.min(vh * 20, w * 0.26, w - (cx + amp + 1 + sideGap) - Math.max(vh, 8));
         placeBend(globe, label, period / 4, globeSize, 1);
         placeBend(lily, labelFeb, period * 5 / 4, lilySize, 1);
         placeBend(quince, labelQuince, period * 7 / 4, quinceSize, -1);
+        placeBend(hoco, labelHoco, period * 9 / 4, hocoSize, 1);
       }
 
       draw();
