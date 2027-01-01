@@ -149,6 +149,13 @@
       font-display: swap;
     }
 
+    /* The site's typewriter face, used for the writing on the note sheet. */
+    @font-face {
+      font-family: "TypeWrong";
+      src: url("assets/shared/fonts/typwrng.ttf") format("truetype");
+      font-display: swap;
+    }
+
     /* The little globe sits just to the right of the trail's first bend, and
        the lily just to the right of the third bend. The script below sets
        their size and place to match the drawn curve. */
@@ -268,9 +275,10 @@
       outline: none;
     }
 
-    /* The trail ends on a small landscape sheet of the star paper, sitting on
-       the bottom edge. It is a link: it grows a little on hover and opens the
-       note page. The script sets its width and centres it on the curve's foot. */
+    /* The trail ends on a landscape sheet of the star paper, sitting on the
+       bottom edge at the centre of the screen. It is a link with "open me"
+       written on it in the typewriter ink: it grows a little on hover and opens
+       the note page. The script sets its width. */
     .thread a.note-link {
       position: absolute;
       bottom: 0;
@@ -280,6 +288,9 @@
       transform-origin: 50% 100%;
       pointer-events: auto;
       cursor: pointer;
+      font-family: "TypeWrong", "Courier New", Courier, monospace;
+      font-size: clamp(0.8rem, 2.6vh, 1.4rem);
+      color: #81201a;
       filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.45));
       transition: transform 0.25s ease, filter 0.25s ease;
     }
@@ -288,6 +299,21 @@
       display: block;
       width: 100%;
       height: auto;
+    }
+
+    /* The words sit in the middle of the blank sheet, turned a touch like
+       handwriting. */
+    .thread a.note-link span {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 50%;
+      transform: translateY(-50%) rotate(-4deg);
+      text-align: center;
+      line-height: 1;
+      letter-spacing: 0.1em;
+      pointer-events: none;
+      user-select: none;
     }
 
     .thread a.note-link:hover,
@@ -359,6 +385,7 @@
     </div>
     <a class="note-link" href="letter.html" aria-label="Open the New Year note">
       <img src="assets/new-year/images/note-paper.png" alt="">
+      <span aria-hidden="true">open me</span>
     </a>
   </div>
   <script>
@@ -402,10 +429,23 @@
         var k = 2 * Math.PI / period;
         var steps = Math.max(8, Math.round(h / (period / 8)));
         var dy = h / steps;
+        /* After its last bend the wave eases back to the middle, so the dashes
+           reach the centre of the page at the bottom and the note sheet sits
+           centred under them. The blend is smooth, so the curve has no kink. */
+        var lastBend = period * 17 / 4;
         var pts = [];
         for (var i = 0; i <= steps; i++) {
           var y = i * dy;
-          pts.push({ x: cx + amp * Math.sin(k * y), y: y, tx: amp * k * Math.cos(k * y), ty: 1 });
+          var x = cx + amp * Math.sin(k * y);
+          var tx = amp * k * Math.cos(k * y);
+          if (y > lastBend) {
+            var s = (y - lastBend) / (h - lastBend);
+            var e = s * s * (3 - 2 * s);
+            x = cx + (x - cx) * (1 - e);
+            tx = amp * (k * Math.cos(k * y) * (1 - e)
+                 - Math.sin(k * y) * 6 * s * (1 - s) / (h - lastBend));
+          }
+          pts.push({ x: x, y: y, tx: tx, ty: 1 });
         }
 
         var d = 'M ' + pts[0].x.toFixed(1) + ' ' + pts[0].y.toFixed(1);
@@ -502,14 +542,11 @@
         placeBend(tc, labelTown, period * 15 / 4, tcSize, -1);
         placeBend(globeEnd, labelDec, period * 17 / 4, globeEndSize, 1);
 
-        /* The trail's foot: the small note sheet sits on the bottom edge, centred
-           on the curve's last point and kept inside the page sideways. */
-        var noteSize = Math.min(vh * 16, 150);
-        var endX = cx + amp * Math.sin(k * h);
-        var halfNote = noteSize / 2 + 8;
-        endX = Math.min(Math.max(endX, halfNote), w - halfNote);
+        /* The note sheet sits on the bottom edge, centred on the screen under
+           the curve's foot. It is a full note width, capped so it always fits. */
+        var noteSize = Math.min(vh * 24, w * 0.45, 260);
         noteLink.style.width = noteSize.toFixed(0) + 'px';
-        noteLink.style.left = endX.toFixed(1) + 'px';
+        noteLink.style.left = cx.toFixed(1) + 'px';
       }
 
       draw();
