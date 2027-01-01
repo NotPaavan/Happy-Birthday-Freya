@@ -166,9 +166,11 @@
        The hoco photo sits just to the right of the fifth bend, framed the
        same way. The garba photo sits just to the left of the sixth bend in
        the same frame; it grows a little on hover and opens the old happy
-       birthday page when clicked. */
+       birthday page when clicked. The town centre photo sits just to the
+       left of the eighth bend in the same frame. */
     .thread .quince,
-    .thread .hoco {
+    .thread .hoco,
+    .thread .tc {
       position: absolute;
       display: block;
       height: auto;
@@ -241,6 +243,11 @@
     /* Words to the right of a bend that swings left start at the curve side. */
     .thread .label.label-quince,
     .thread .label.label-garba,
+    .thread .label.label-town {
+      text-align: left;
+    }
+
+    /* paavan's birthday sits alone on the right of a bend that swings right. */
     .thread .label.label-paavan {
       text-align: left;
     }
@@ -311,6 +318,16 @@
       <span class="line">paavan's birthday</span>
       <span class="month">November 30th</span>
     </div>
+    <img class="tc" src="assets/new-year/images/tc.jpg" alt="">
+    <div class="label label-town">
+      <span class="line">town center</span>
+      <span class="month">December 19th</span>
+    </div>
+    <img class="globe globe-end" src="assets/new-year/images/globe.webp" alt="">
+    <div class="label label-dec">
+      <span class="line">together across the world &#128557;</span>
+      <span class="month">December</span>
+    </div>
   </div>
   <script>
     /* Draws the wavy dashed trail to fit the thread box: a smooth sine-shaped
@@ -332,6 +349,10 @@
       var labelGarba = box.querySelector('.label-garba');
       var labelFreya = box.querySelector('.label-freya');
       var labelPaavan = box.querySelector('.label-paavan');
+      var tc = box.querySelector('.tc');
+      var labelTown = box.querySelector('.label-town');
+      var globeEnd = box.querySelector('.globe-end');
+      var labelDec = box.querySelector('.label-dec');
 
       function draw() {
         var w = box.clientWidth;
@@ -342,9 +363,9 @@
         var vh = window.innerHeight / 100;
         var amp = Math.min(Math.max(w * 0.1, 34), 120);       /* how far it swings left and right, in px */
         var period = Math.min(Math.max(w * 0.95, 300), 680);  /* height of one full left-right wave, in px */
-        /* Keep the last bend, three and a quarter waves down, inside the page
+        /* Keep the last bend, four and a quarter waves down, inside the page
            even in short windows: shorten the wave a little if it would not fit. */
-        period = Math.min(period, (h - Math.max(vh * 8, 40)) * 4 / 13);
+        period = Math.min(period, (h - Math.max(vh * 10, 48)) * 4 / 17);
         var k = 2 * Math.PI / period;
         var steps = Math.max(8, Math.round(h / (period / 8)));
         var dy = h / steps;
@@ -378,8 +399,12 @@
            toward it. The seventh bend, three and a quarter waves down, swings
            right and carries words only: FREYA'S BIRTHDAY! on the left like the
            other words, and paavan's birthday on the right where a picture
-           would go. The font starts at 3.2vh and shrinks if the line would not
-           fit between the page edge and the curve. */
+           would go. The eighth bend, three and three quarter waves down, swings
+           left and carries the town centre photo on its left and its words on
+           its right. The ninth bend, four and a quarter waves down, swings
+           right and carries a second globe on its right and words on its left.
+           The font starts at 3.2vh and shrinks if the line would not fit
+           between the page edge and the curve. */
         function placeBend(pic, words, y, size, dir) {
           if (pic) {
             pic.style.width = size.toFixed(0) + 'px';
@@ -432,6 +457,8 @@
         var quinceSize = Math.min(vh * 26, w * 0.34, cx - amp - 1 - sideGap - Math.max(vh, 8));
         var hocoSize = Math.min(vh * 20, w * 0.26, w - (cx + amp + 1 + sideGap) - Math.max(vh, 8));
         var garbaSize = Math.min(vh * 20, w * 0.26, cx - amp - 1 - sideGap - Math.max(vh, 8));
+        var tcSize = Math.min(vh * 22, w * 0.30, cx - amp - 1 - sideGap - Math.max(vh, 8));
+        var globeEndSize = Math.min(vh * 13, w * 0.22, w - (cx + amp + 1 + sideGap) - Math.max(vh, 8));
         placeBend(globe, label, period / 4, globeSize, 1);
         placeBend(lily, labelFeb, period * 5 / 4, lilySize, 1);
         placeBend(quince, labelQuince, period * 7 / 4, quinceSize, -1);
@@ -439,6 +466,8 @@
         placeBend(garba, labelGarba, period * 11 / 4, garbaSize, -1);
         placeBend(null, labelFreya, period * 13 / 4, 0, 1);
         placeWordRight(labelPaavan, period * 13 / 4, 1);
+        placeBend(tc, labelTown, period * 15 / 4, tcSize, -1);
+        placeBend(globeEnd, labelDec, period * 17 / 4, globeEndSize, 1);
       }
 
       draw();
