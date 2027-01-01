@@ -267,6 +267,35 @@
       transform: translateY(-50%) scale(1.12);
       outline: none;
     }
+
+    /* The trail ends on a small landscape sheet of the star paper, sitting on
+       the bottom edge. It is a link: it grows a little on hover and opens the
+       note page. The script sets its width and centres it on the curve's foot. */
+    .thread a.note-link {
+      position: absolute;
+      bottom: 0;
+      display: block;
+      z-index: 2;
+      transform: translateX(-50%) scale(1);
+      transform-origin: 50% 100%;
+      pointer-events: auto;
+      cursor: pointer;
+      filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.45));
+      transition: transform 0.25s ease, filter 0.25s ease;
+    }
+
+    .thread a.note-link img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .thread a.note-link:hover,
+    .thread a.note-link:focus-visible {
+      transform: translateX(-50%) scale(1.12);
+      filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.55));
+      outline: none;
+    }
   </style>
 </head>
 <body>
@@ -328,6 +357,9 @@
       <span class="line">together across the world &#128557;</span>
       <span class="month">December</span>
     </div>
+    <a class="note-link" href="letter.html" aria-label="Open the New Year note">
+      <img src="assets/new-year/images/note-paper.png" alt="">
+    </a>
   </div>
   <script>
     /* Draws the wavy dashed trail to fit the thread box: a smooth sine-shaped
@@ -353,6 +385,7 @@
       var labelTown = box.querySelector('.label-town');
       var globeEnd = box.querySelector('.globe-end');
       var labelDec = box.querySelector('.label-dec');
+      var noteLink = box.querySelector('.note-link');
 
       function draw() {
         var w = box.clientWidth;
@@ -468,6 +501,15 @@
         placeWordRight(labelPaavan, period * 13 / 4, 1);
         placeBend(tc, labelTown, period * 15 / 4, tcSize, -1);
         placeBend(globeEnd, labelDec, period * 17 / 4, globeEndSize, 1);
+
+        /* The trail's foot: the small note sheet sits on the bottom edge, centred
+           on the curve's last point and kept inside the page sideways. */
+        var noteSize = Math.min(vh * 16, 150);
+        var endX = cx + amp * Math.sin(k * h);
+        var halfNote = noteSize / 2 + 8;
+        endX = Math.min(Math.max(endX, halfNote), w - halfNote);
+        noteLink.style.width = noteSize.toFixed(0) + 'px';
+        noteLink.style.left = endX.toFixed(1) + 'px';
       }
 
       draw();
